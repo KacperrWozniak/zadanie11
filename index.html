@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funkcje JavaScript</title>
+   
+</head>
+<body>
+
+    <h1>Funkcje JavaScript</h1>
+
+    <div class="kontener">
+
+        <section>
+            <h2>1. SUMA</h2>
+            <input type="number" id="sumaA" placeholder="Pierwsza liczba">
+            <input type="number" id="sumaB" placeholder="Druga liczba">
+            <button onclick="SUMA()">Oblicz sumę</button>
+            <p id="wynikSuma"></p>
+        </section>
+
+        <section>
+            <h2>2. PODSTAWY</h2>
+            <input type="number" id="podA" placeholder="Pierwsza liczba">
+            <input type="number" id="podB" placeholder="Druga liczba">
+            <button onclick="PODSTAWY()">Oblicz</button>
+            <p id="wynikPodstawy"></p>
+        </section>
+
+        <section>
+            <h2>3. KALKULATOR</h2>
+            <input type="number" id="kalA" placeholder="Pierwsza liczba">
+            <input type="number" id="kalB" placeholder="Druga liczba">
+
+            <select id="dzialanie">
+                <option value="+">Suma</option>
+                <option value="-">Różnica</option>
+                <option value="*">Iloczyn</option>
+                <option value="/">Iloraz</option>
+            </select>
+
+            <button onclick="KALKULATOR()">Oblicz</button>
+            <p id="wynik"></p>
+        </section>
+
+        <section>
+            <h2>4. MAKS</h2>
+            <input type="number" id="maksA" placeholder="Liczba 1">
+            <input type="number" id="maksB" placeholder="Liczba 2">
+            <input type="number" id="maksC" placeholder="Liczba 3">
+            <button onclick="MAKS()">Znajdź największą</button>
+            <p id="wynikMaks"></p>
+        </section>
+
+        <section>
+            <h2>5. WZROST</h2>
+            <input type="number" id="wzrost" placeholder="Wzrost w cm">
+            <button onclick="WZROST()">Sprawdź wzrost</button>
+            <p id="wynikWzrost"></p>
+        </section>
+
+        <section>
+            <h2>6. BMI</h2>
+            <input type="number" id="bmiWzrost" placeholder="Wzrost w cm">
+            <input type="number" id="bmiWaga" placeholder="Waga w kg">
+            <button onclick="BMI()">Oblicz BMI</button>
+            <p id="wynikBMI"></p>
+        </section>
+
+        <section>
+            <h2>7. STARSZY</h2>
+            <label>Data urodzenia pierwszej osoby:</label>
+            <input type="date" id="data1">
+
+            <label>Data urodzenia drugiej osoby:</label>
+            <input type="date" id="data2">
+
+            <button onclick="STARSZY()">Sprawdź</button>
+        </section>
+
+        <section>
+            <h2>8. PRZESTEPNY</h2>
+            <input type="number" id="rok" placeholder="Podaj rok">
+            <button onclick="PRZESTEPNY(Number(document.getElementById('rok').value))">
+                Sprawdź rok
+            </button>
+        </section>
+
+        <section>
+            <h2>9. SIŁA HASŁA</h2>
+            <input type="password" id="haslo" placeholder="Wpisz hasło">
+            <p id="wynikHaslo"></p>
+        </section>
+
+        <section>
+            <h2>10. TROJKAT</h2>
+            <input type="number" id="bokA" placeholder="Bok 1">
+            <input type="number" id="bokB" placeholder="Bok 2">
+            <input type="number" id="bokC" placeholder="Bok 3">
+            <button onclick="TROJKAT()">Sprawdź trójkąt</button>
+        </section>
+
+        <section>
+            <h2>11. SZYFR</h2>
+            <div class="szyfr">
+                <input type="text" id="tekst" placeholder="Wpisz tekst">
+                <span id="zaszyfrowany"></span>
+            </div>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
