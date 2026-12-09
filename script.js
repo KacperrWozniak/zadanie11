@@ -133,6 +133,8 @@ function STARSZY() {
 
 
 
+
+// 8. PRZESTEPNY
 function PRZESTEPNY(rok) {
     if (rok % 400 == 0 || (rok % 4 == 0 && rok % 100 != 0)) {
         console.log("Rok " + rok + " jest przestępny.");
@@ -142,72 +144,71 @@ function PRZESTEPNY(rok) {
 }
 
 
+// 9. SIŁA HASŁA
+document.addEventListener("DOMContentLoaded", function() {
 
-document.getElementById("haslo").addEventListener("input", function() {
+    document.getElementById("haslo").addEventListener("input", function() {
 
-    let haslo = this.value;
-    let wynik = document.getElementById("wynikHaslo");
+        let haslo = this.value;
+        let wynik = document.getElementById("wynikHaslo");
 
-    if (
-        haslo.length <= 4 ||
-        !/[0-9]/.test(haslo) ||
-        !/[A-Z]/.test(haslo) ||
-        !/[a-z]/.test(haslo) ||
-        !/[^A-Za-z0-9]/.test(haslo)
-    ) {
-        wynik.innerHTML = "Hasło słabe";
-    } else if (haslo.length < 8) {
-        wynik.innerHTML = "Hasło średnie";
-    } else {
-        wynik.innerHTML = "Hasło mocne";
-    }
-
-});
-
-
-
-function TROJKAT() {
-    let a = Number(document.getElementById("bokA").value);
-    let b = Number(document.getElementById("bokB").value);
-    let c = Number(document.getElementById("bokC").value);
-
-    if (
-        a > 0 && b > 0 && c > 0 &&
-        a + b > c &&
-        a + c > b &&
-        b + c > a
-    ) {
-        console.log("Można utworzyć trójkąt.");
-    } else {
-        console.log("Nie można utworzyć trójkąta.");
-    }
-}
-
-
-
-function SZYFR(tekst) {
-    return tekst.replace(/[a-z]/gi, function(litera) {
-
-        let kod = litera.charCodeAt(0);
-        let poczatek;
-
-        if (kod >= 97 && kod <= 122) {
-            poczatek = 97;
+        if (
+            haslo.length <= 4 ||
+            !/[0-9]/.test(haslo) ||
+            !/[A-Z]/.test(haslo) ||
+            !/[a-z]/.test(haslo) ||
+            !/[^A-Za-z0-9]/.test(haslo)
+        ) {
+            wynik.innerHTML = "Hasło słabe";
+        } else if (haslo.length < 8) {
+            wynik.innerHTML = "Hasło średnie";
         } else {
-            poczatek = 65;
+            wynik.innerHTML = "Hasło mocne";
         }
 
-        return String.fromCharCode(
-            (kod - poczatek + 2) % 26 + poczatek
-        );
     });
-}
 
-document.getElementById("tekst").addEventListener("input", function() {
 
-    let tekst = this.value;
+    // 10. TROJKAT
+    document.getElementById("przyciskTrojkat").addEventListener("click", TROJKAT);
 
-    document.getElementById("zaszyfrowany").innerHTML =
-        SZYFR(tekst);
+    function TROJKAT() {
+        let a = Number(document.getElementById("bokA").value);
+        let b = Number(document.getElementById("bokB").value);
+        let c = Number(document.getElementById("bokC").value);
+
+        if (
+            a > 0 && b > 0 && c > 0 &&
+            a + b > c &&
+            a + c > b &&
+            b + c > a
+        ) {
+            console.log("Można utworzyć trójkąt.");
+        } else {
+            console.log("Nie można utworzyć trójkąta.");
+        }
+    }
+
+
+    // 11. SZYFR
+    function SZYFR(tekst) {
+        return tekst.replace(/[a-z]/gi, function(litera) {
+
+            let kod = litera.charCodeAt(0);
+            let poczatek = kod >= 97 ? 97 : 65;
+
+            return String.fromCharCode(
+                (kod - poczatek + 2) % 26 + poczatek
+            );
+        });
+    }
+
+    document.getElementById("tekst").addEventListener("input", function() {
+
+        let tekst = this.value;
+
+        document.getElementById("zaszyfrowany").innerText = SZYFR(tekst);
+
+    });
 
 });
